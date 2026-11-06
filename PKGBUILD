@@ -2,7 +2,7 @@
 
 _appname=ledger-live-desktop
 pkgname=ledger-live
-pkgver=4.24.0
+pkgver=4.26.0
 pkgrel=1
 pkgdesc='Maintain your Ledger devices'
 license=('MIT')
@@ -15,7 +15,7 @@ _appimg="ledger-live-desktop-${pkgver}-linux-${arch[0]}.AppImage"
 source=("${_appimg}::https://download.live.ledger.com/${_appimg}"
         "LICENSE::https://raw.githubusercontent.com/LedgerHQ/ledger-live/refs/tags/%40ledgerhq/live-desktop%40${pkgver}/apps/ledger-live-desktop/LICENSE")
 # https://www.ledger.com/ledger-live/lld-signatures
-sha512sums=('8a8934ac6ab15862c368fe8bc434bff526d333eee4ba2ce567cf81563b4e85b63ad06c0202718fb01e2b1d481158c1c784b929aebd4e5350621d6c94d4c1c5d4'
+sha512sums=('d16143f388e697fa5f27e7ef36ce426ceb8c33e8d59bc04f966f3540ed9fcf277ad48d399056904c889c05d8b179e8f6f11ce89d12b8c0eed719d5b423522d0f'
             '915edd51fe7732af57f5a4ca8f4c61c4f435de6357e34ed0733cac8d950d80b3a9e513deac0a3672a07f38ff871a57032a221b3aa27edae8e42cc00586fe3318')
 
 prepare() {
