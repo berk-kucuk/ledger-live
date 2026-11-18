@@ -82,8 +82,23 @@ makepkg -si
 
 New releases are tracked with [nvchecker](https://github.com/lilydjwu/nvchecker)
 through `.nvchecker.toml`, which reads the version from Ledger's
-`latest-linux.yml`. To bump the package, set `pkgver`, reset `pkgrel=1`,
-update the SHA-512 sums and regenerate `.SRCINFO`:
+`latest-linux.yml`. To bump the package, set `pkgver` and reset `pkgrel=1`.
+
+`updpkgsums` writes down the hash of whatever it downloaded, so check the file
+**before** trusting it:
+
+```bash
+makepkg -o --skipchecksums          # download only
+./check-appimage.sh                  # compare with Ledger's latest-linux.yml
+```
+
+`check-appimage.sh` compares the AppImage's SHA-512 with the one in Ledger's
+`latest-linux.yml` (what Ledger Live's own updater trusts) and with the
+`PKGBUILD`. Then also check it against the **signed** hash list on Ledger's
+[signatures page](https://www.ledger.com/ledger-live/lld-signatures), following
+the steps given there — that list is signed with Ledger's key, so it does not
+rely on the download server alone. Ledger publishes no PGP key for these files,
+which is why the `PKGBUILD` has no `validpgpkeys`. Only when both agree:
 
 ```bash
 updpkgsums
