@@ -4,3 +4,8 @@ pkg/
 *.AppImage
 *.pkg.tar.*
 LICENSE
+
+# --- Build artifacts, caches and local files ---
+dist-pkg/
+.env
+*.log
